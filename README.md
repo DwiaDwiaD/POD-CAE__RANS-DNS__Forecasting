@@ -129,6 +129,7 @@ cd part3_cylinder
 python main.py --mat-file <path>/oscillating_cylinder_benchmark_dataset_v4.mat
 
 python plotter.py --root . --mat-file <path>/oscillating_cylinder_benchmark_dataset_v4.mat
+```
 
 Fluctuation-relative L2 error (%) on test run `A0p25_1`:
 
