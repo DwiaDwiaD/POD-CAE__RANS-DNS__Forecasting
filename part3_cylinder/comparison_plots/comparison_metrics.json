@@ -1,0 +1,60 @@
+{
+  "test_key": "A0p25_1",
+  "metric": "fluctuation relative L2 [%]",
+  "results": [
+    {
+      "method": "CAE + LSTM",
+      "forecast": "One-step",
+      "Vx_percent": 4.922639697534434,
+      "Vy_percent": 3.608070877487366
+    },
+    {
+      "method": "CAE + LSTM",
+      "forecast": "49-s autonomous",
+      "Vx_percent": 19.180665177665727,
+      "Vy_percent": 17.359551412300895
+    },
+    {
+      "method": "CAE + LSTM",
+      "forecast": "20 x 10-s windows",
+      "Vx_percent": 22.701644800640914,
+      "Vy_percent": 21.754957862451597
+    },
+    {
+      "method": "POD-32 + LSTM",
+      "forecast": "One-step",
+      "Vx_percent": 12.96335037499771,
+      "Vy_percent": 8.653299165101151
+    },
+    {
+      "method": "POD-32 + LSTM",
+      "forecast": "49-s autonomous",
+      "Vx_percent": 45.95093079273427,
+      "Vy_percent": 44.77684903884881
+    },
+    {
+      "method": "POD-32 + LSTM",
+      "forecast": "20 x 10-s windows",
+      "Vx_percent": 37.71754256578803,
+      "Vy_percent": 36.25590426716961
+    },
+    {
+      "method": "CAE + Linear",
+      "forecast": "One-step",
+      "Vx_percent": 4.5927490391084405,
+      "Vy_percent": 3.2185860174538394
+    },
+    {
+      "method": "CAE + Linear",
+      "forecast": "49-s autonomous",
+      "Vx_percent": 59.005259796615505,
+      "Vy_percent": 49.32962983876542
+    },
+    {
+      "method": "CAE + Linear",
+      "forecast": "20 x 10-s windows",
+      "Vx_percent": 61.477954609649345,
+      "Vy_percent": 53.32597229587668
+    }
+  ]
+}

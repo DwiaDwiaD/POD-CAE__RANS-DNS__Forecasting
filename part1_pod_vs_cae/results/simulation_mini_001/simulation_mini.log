@@ -1,0 +1,181 @@
+AE646 POD / CAE EXPERIMENT LOG
+================================================================================
+Log file : C:\Users\mohit\Desktop\Prog_all\pyth__prog\AE646\results\simulation_mini_001\simulation_mini.log
+
+
+######################################################################
+DATASET: simulation_mini_001
+######################################################################
+Validating dataset...
+Training file            : dataset\french_fluid_dataset\reconstructed_test_full.npy
+Test file                : dataset\separated_simulations_full_domain\training\simulation_001.npy
+Outer training snapshots : 5120
+Held-out test snapshots  : 1280
+Snapshot dimensions      : (128, 96, 4)
+CAE fitting snapshots   : 4608
+Validation snapshots    : 512
+Train/validation split saved: results\simulation_mini_001\simulation_mini_001_train_validation_split.npz
+Preparing temporary combined input for CAE...
+
+POD: fit on the complete outer training partition; evaluate outer test...
+
+============================================================
+POD ANALYSIS (TRAINING-ONLY BASIS)
+============================================================
+Training input            : <in-memory array>
+Test input                 : <in-memory array>
+Training array shape       : (5120, 128, 96, 4)
+Test array shape           : (1280, 128, 96, 4)
+Grid shape                 : (128, 96)
+Number of channels         : 4
+Number of spatial DOFs     : 49,152
+Training snapshots         : 5,120
+Test snapshots             : 1,280
+Training POD matrix shape  : (49152, 5120)
+Test projection matrix     : (49152, 1280)
+
+POD spectrum
+------------------------------------------------------------
+Mode    1: energy = 2.137047e-01, cumulative = 0.213705
+Mode    2: energy = 7.393588e-03, cumulative = 0.221098
+Mode    3: energy = 3.603514e-03, cumulative = 0.224702
+Mode    4: energy = 3.306613e-03, cumulative = 0.228008
+Mode    5: energy = 2.492042e-03, cumulative = 0.230500
+Mode    6: energy = 2.370902e-03, cumulative = 0.232871
+Mode    7: energy = 2.358323e-03, cumulative = 0.235230
+Mode    8: energy = 2.209001e-03, cumulative = 0.237439
+Mode    9: energy = 2.168895e-03, cumulative = 0.239608
+Mode   10: energy = 2.150551e-03, cumulative = 0.241758
+Mode   11: energy = 2.117516e-03, cumulative = 0.243876
+Mode   12: energy = 2.094866e-03, cumulative = 0.245971
+Mode   13: energy = 2.069392e-03, cumulative = 0.248040
+Mode   14: energy = 2.060903e-03, cumulative = 0.250101
+Mode   15: energy = 2.028236e-03, cumulative = 0.252129
+
+Required modes (training spectrum only)
+------------------------------------------------------------
+  90.00% training energy : 1561 modes
+  95.00% training energy : 2343 modes
+  99.00% training energy : 3908 modes
+  99.90% training energy : 4907 modes
+
+Using 3908 modes for 99.00% training-energy target.
+Training relative reconstruction error: 2.720407e-02
+POD mode matrix shape                 : (49152, 3908)
+Training coefficient matrix shape     : (3908, 5120)
+
+HELD-OUT TEST EVALUATION
+------------------------------------------------------------
+POD modes selected from training data : 3908
+Test relative reconstruction error    : 8.123679e-02
+Test mean snapshot error              : 8.117943e-02
+Test maximum snapshot error           : 8.970061e-02
+Training original values              : 251,658,240
+Training POD representation values   : 212,144,128
+Training effective compression ratio : 1.19x
+Final POD: 3908 modes; outer-test relative error = 8.123679e-02
+POD test reconstruction saved : results\simulation_mini_001\simulation_mini_001_POD_TEST_modes_3908.npy
+POD test reconstruction shape : (1280, 128, 96, 4)
+
+POD 99.00%-energy reference: fit on the fitting subset; evaluate the validation subset...
+POD 99.00%-energy reference: 3580 modes; validation relative error = 1.266659e-01
+
+CAE latent-dimension sweep (100 -> 500) using VALIDATION error only; stop at the POD energy-target validation baseline.
+
+Training CAE candidate (latent dimension = 100)...
+Epoch    1/1000 | Train = 8.662871e-01 | Validation = 8.979769e-01 | LR = 1.00e-03
+Epoch   11/1000 | Train = 8.169762e-01 | Validation = 8.750438e-01 | LR = 1.00e-03
+Epoch   21/1000 | Train = 8.135264e-01 | Validation = 8.751947e-01 | LR = 1.00e-03
+Epoch   31/1000 | Train = 8.115886e-01 | Validation = 8.736356e-01 | LR = 5.00e-04
+Epoch   41/1000 | Train = 8.129514e-01 | Validation = 8.730451e-01 | LR = 2.50e-04
+Epoch   51/1000 | Train = 8.096914e-01 | Validation = 8.747771e-01 | LR = 1.25e-04
+Epoch   61/1000 | Train = 8.087105e-01 | Validation = 8.749961e-01 | LR = 6.25e-05
+Epoch   71/1000 | Train = 8.082549e-01 | Validation = 8.734739e-01 | LR = 6.25e-05
+Early stopping at epoch 71: no validation improvement for 30 epochs.
+Model weights saved      : C:\Users\mohit\Desktop\Prog_all\pyth__prog\AE646\results\simulation_mini_001\simulation_mini_001_CAE_latentdim_100.pth
+CAE latent dim 100: validation error = 2.441942e-01; POD 99.00%-energy baseline = 1.266659e-01; POD error at 100 modes = 2.290403e-01; best epoch = 41
+
+Training CAE candidate (latent dimension = 200)...
+Epoch    1/1000 | Train = 8.635546e-01 | Validation = 9.182532e-01 | LR = 1.00e-03
+Epoch   11/1000 | Train = 8.152907e-01 | Validation = 8.787490e-01 | LR = 1.00e-03
+Epoch   21/1000 | Train = 8.141232e-01 | Validation = 8.761378e-01 | LR = 1.00e-03
+Epoch   31/1000 | Train = 8.144574e-01 | Validation = 8.746949e-01 | LR = 1.00e-03
+Epoch   41/1000 | Train = 8.135603e-01 | Validation = 8.744319e-01 | LR = 5.00e-04
+Epoch   51/1000 | Train = 8.125483e-01 | Validation = 8.738311e-01 | LR = 2.50e-04
+Epoch   61/1000 | Train = 8.124330e-01 | Validation = 8.735707e-01 | LR = 1.25e-04
+Early stopping at epoch 62: no validation improvement for 30 epochs.
+Model weights saved      : C:\Users\mohit\Desktop\Prog_all\pyth__prog\AE646\results\simulation_mini_001\simulation_mini_001_CAE_latentdim_200.pth
+CAE latent dim 200: validation error = 2.441760e-01; POD 99.00%-energy baseline = 1.266659e-01; POD error at 200 modes = 2.175642e-01; best epoch = 32
+
+Training CAE candidate (latent dimension = 300)...
+Epoch    1/1000 | Train = 8.795584e-01 | Validation = 8.889610e-01 | LR = 1.00e-03
+Epoch   11/1000 | Train = 8.156247e-01 | Validation = 8.771379e-01 | LR = 1.00e-03
+Epoch   21/1000 | Train = 8.151246e-01 | Validation = 8.811976e-01 | LR = 1.00e-03
+Epoch   31/1000 | Train = 8.138197e-01 | Validation = 8.752326e-01 | LR = 1.00e-03
+Epoch   41/1000 | Train = 8.102865e-01 | Validation = 8.740272e-01 | LR = 5.00e-04
+Epoch   51/1000 | Train = 8.097214e-01 | Validation = 8.753816e-01 | LR = 2.50e-04
+Epoch   61/1000 | Train = 8.087258e-01 | Validation = 8.751501e-01 | LR = 2.50e-04
+Epoch   71/1000 | Train = 8.079792e-01 | Validation = 8.744585e-01 | LR = 1.25e-04
+Epoch   81/1000 | Train = 8.077539e-01 | Validation = 8.738660e-01 | LR = 6.25e-05
+Early stopping at epoch 85: no validation improvement for 30 epochs.
+Model weights saved      : C:\Users\mohit\Desktop\Prog_all\pyth__prog\AE646\results\simulation_mini_001\simulation_mini_001_CAE_latentdim_300.pth
+CAE latent dim 300: validation error = 2.442085e-01; POD 99.00%-energy baseline = 1.266659e-01; POD error at 300 modes = 2.077484e-01; best epoch = 55
+
+Training CAE candidate (latent dimension = 400)...
+Epoch    1/1000 | Train = 8.690986e-01 | Validation = 8.869267e-01 | LR = 1.00e-03
+Epoch   11/1000 | Train = 8.157114e-01 | Validation = 8.743508e-01 | LR = 1.00e-03
+Epoch   21/1000 | Train = 8.128884e-01 | Validation = 8.743355e-01 | LR = 1.00e-03
+Epoch   31/1000 | Train = 8.128627e-01 | Validation = 8.786668e-01 | LR = 1.00e-03
+Epoch   41/1000 | Train = 8.124272e-01 | Validation = 8.747043e-01 | LR = 5.00e-04
+Epoch   51/1000 | Train = 8.099074e-01 | Validation = 8.789676e-01 | LR = 2.50e-04
+Early stopping at epoch 53: no validation improvement for 30 epochs.
+Model weights saved      : C:\Users\mohit\Desktop\Prog_all\pyth__prog\AE646\results\simulation_mini_001\simulation_mini_001_CAE_latentdim_400.pth
+CAE latent dim 400: validation error = 2.441715e-01; POD 99.00%-energy baseline = 1.266659e-01; POD error at 400 modes = 1.993329e-01; best epoch = 23
+
+Training CAE candidate (latent dimension = 500)...
+Epoch    1/1000 | Train = 8.653600e-01 | Validation = 8.875668e-01 | LR = 1.00e-03
+Epoch   11/1000 | Train = 8.157930e-01 | Validation = 8.750914e-01 | LR = 1.00e-03
+Epoch   21/1000 | Train = 8.130669e-01 | Validation = 8.746420e-01 | LR = 1.00e-03
+Epoch   31/1000 | Train = 8.124213e-01 | Validation = 8.729988e-01 | LR = 1.00e-03
+Epoch   41/1000 | Train = 8.142969e-01 | Validation = 8.752373e-01 | LR = 1.00e-03
+Epoch   51/1000 | Train = 8.096614e-01 | Validation = 8.750617e-01 | LR = 5.00e-04
+Epoch   61/1000 | Train = 8.088345e-01 | Validation = 8.754712e-01 | LR = 2.50e-04
+Early stopping at epoch 61: no validation improvement for 30 epochs.
+Model weights saved      : C:\Users\mohit\Desktop\Prog_all\pyth__prog\AE646\results\simulation_mini_001\simulation_mini_001_CAE_latentdim_500.pth
+CAE latent dim 500: validation error = 2.441855e-01; POD 99.00%-energy baseline = 1.266659e-01; POD error at 500 modes = 1.922006e-01; best epoch = 31
+No tested CAE latent dimension reached the POD 99.00%-energy validation baseline; selecting the lowest-validation-error candidate (latent dimension 400).
+
+Finalizing selected CAE (latent dimension = 400). Refitting on the full outer training partition, then evaluating the held-out test set once...
+Refitting full-field CAE on all 5120 outer-training snapshots for 23 epochs...
+Refit epoch    1/23 | Train = 8.436738e-01 | LR = 1.00e-03
+Refit epoch   11/23 | Train = 7.947123e-01 | LR = 1.00e-03
+Refit epoch   21/23 | Train = 7.933909e-01 | LR = 1.00e-03
+Refit epoch   23/23 | Train = 7.956189e-01 | LR = 1.00e-03
+Final refitted model saved: C:\Users\mohit\Desktop\Prog_all\pyth__prog\AE646\results\simulation_mini_001\simulation_mini_001_CAE_latentdim_400.pth
+CAE test reconstruction saved : results\simulation_mini_001\simulation_mini_001_CAE_latentdim_400.npy
+CAE test reconstruction shape : (1280, 128, 96, 4)
+
+FINAL OUTER-TEST COMPARISON
+============================================================
+POD error (3908 modes)       : 8.123679e-02
+CAE error (400 dims)       : 2.522552e-01
+CAE validation error                   : 2.441715e-01
+
+DIMENSION-MATCHED POD / CAE COMPARISON
+Errors are global relative Frobenius errors; POD and CAE use the same raw-field metric.
+Dimension | POD val. | CAE val. | POD test | CAE test | POD storage
+----------------------------------------------------------------------------------------------
+      100 | 2.290403e-01 | 2.441942e-01 | 2.271907e-01 | nan | 45.954x
+      200 | 2.175642e-01 | 2.441760e-01 | 2.059418e-01 | nan | 23.080x
+      300 | 2.077484e-01 | 2.442085e-01 | 1.878725e-01 | nan | 15.410x
+      400 | 1.993329e-01 | 2.441715e-01 | 1.733292e-01 | 2.522552e-01 | 11.566x
+      500 | 1.922006e-01 | 2.441855e-01 | 1.617629e-01 | nan | 9.257x
+Dimension-matched comparison saved: results\simulation_mini_001\simulation_mini_001_dimension_matched_comparison.csv
+Removed temporary CAE input : results\simulation_mini_001\.simulation_mini_001_temporary_cae_train_test.npy
+Finished dataset: simulation_mini_001
+
+All configured experiments completed.
+
+================================================================================
+EXPERIMENT COMPLETED SUCCESSFULLY
+================================================================================

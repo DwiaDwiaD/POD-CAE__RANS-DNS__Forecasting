@@ -1,0 +1,346 @@
+AE646 POD / CAE EXPERIMENT LOG
+================================================================================
+Log file : C:\Users\mohit\Desktop\Prog_all\pyth__prog\AE646\results\test_X_test\test_X.log
+
+
+######################################################################
+DATASET: test_X_test
+######################################################################
+Validating dataset...
+Input file               : X.npy
+Loaded train/test split : results\test_X_test\test_X_test_train_test_split.npz
+Outer training snapshots : 450
+Held-out test snapshots  : 50
+Snapshot dimensions      : (50, 50, 1)
+CAE fitting snapshots   : 405
+Validation snapshots    : 45
+Train/validation split saved: results\test_X_test\test_X_test_train_validation_split.npz
+
+POD: fit on the complete outer training partition; evaluate outer test...
+
+============================================================
+POD ANALYSIS (TRAINING-ONLY BASIS)
+============================================================
+Training input            : <in-memory array>
+Test input                 : <in-memory array>
+Training array shape       : (450, 50, 50, 1)
+Test array shape           : (50, 50, 50, 1)
+Grid shape                 : (50, 50)
+Number of channels         : 1
+Number of spatial DOFs     : 2,500
+Training snapshots         : 450
+Test snapshots             : 50
+Training POD matrix shape  : (2500, 450)
+Test projection matrix     : (2500, 50)
+
+POD spectrum
+------------------------------------------------------------
+Mode    1: energy = 3.968866e-01, cumulative = 0.396887
+Mode    2: energy = 1.952185e-01, cumulative = 0.592105
+Mode    3: energy = 1.340814e-01, cumulative = 0.726186
+Mode    4: energy = 1.208394e-01, cumulative = 0.847026
+Mode    5: energy = 6.856711e-02, cumulative = 0.915593
+Mode    6: energy = 3.566412e-02, cumulative = 0.951257
+Mode    7: energy = 2.223435e-02, cumulative = 0.973491
+Mode    8: energy = 1.446679e-02, cumulative = 0.987958
+Mode    9: energy = 6.033477e-03, cumulative = 0.993992
+Mode   10: energy = 3.040454e-03, cumulative = 0.997032
+Mode   11: energy = 1.631488e-03, cumulative = 0.998664
+Mode   12: energy = 7.598606e-04, cumulative = 0.999424
+Mode   13: energy = 3.080677e-04, cumulative = 0.999732
+Mode   14: energy = 1.556529e-04, cumulative = 0.999887
+Mode   15: energy = 6.762713e-05, cumulative = 0.999955
+
+Required modes (training spectrum only)
+------------------------------------------------------------
+  90.00% training energy :    5 modes
+  95.00% training energy :    6 modes
+  99.00% training energy :    9 modes
+  99.90% training energy :   12 modes
+
+Using 9 modes for 99.00% training-energy target.
+Training relative reconstruction error: 6.532035e-02
+POD mode matrix shape                 : (2500, 9)
+Training coefficient matrix shape     : (9, 450)
+
+HELD-OUT TEST EVALUATION
+------------------------------------------------------------
+POD modes selected from training data : 9
+Test relative reconstruction error    : 6.344110e-02
+Test mean snapshot error              : 6.154288e-02
+Test maximum snapshot error           : 9.920008e-02
+Training original values              : 1,125,000
+Training POD representation values   : 29,050
+Training effective compression ratio : 38.73x
+Final POD: 9 modes; outer-test relative error = 6.344110e-02
+POD test reconstruction saved : results\test_X_test\test_X_test_POD_TEST_modes_9.npy
+POD test reconstruction shape : (50, 50, 50, 1)
+
+POD 99.00%-energy reference: fit on the fitting subset; evaluate the validation subset...
+POD 99.00%-energy reference: 9 modes; validation relative error = 6.689669e-02
+
+CAE latent-dimension sweep (1 -> 10) using VALIDATION error only; stop at the POD energy-target validation baseline.
+
+Training CAE candidate (latent dimension = 1)...
+Epoch    1/1000 | Train = 9.980115e-01 | Validation = 6.669919e-01 | LR = 1.00e-03
+Epoch   11/1000 | Train = 2.207205e-01 | Validation = 2.497431e-01 | LR = 1.00e-03
+Epoch   21/1000 | Train = 2.561187e-01 | Validation = 2.628602e-01 | LR = 1.00e-03
+Epoch   31/1000 | Train = 1.529038e-01 | Validation = 1.284292e-01 | LR = 1.00e-03
+Epoch   41/1000 | Train = 1.469840e-01 | Validation = 1.113880e-01 | LR = 1.00e-03
+Epoch   51/1000 | Train = 1.396634e-01 | Validation = 8.281223e-02 | LR = 1.00e-03
+Epoch   61/1000 | Train = 1.009152e-01 | Validation = 5.268974e-02 | LR = 5.00e-04
+Epoch   71/1000 | Train = 6.069794e-02 | Validation = 4.532243e-02 | LR = 5.00e-04
+Epoch   81/1000 | Train = 6.622449e-02 | Validation = 5.120488e-02 | LR = 5.00e-04
+Epoch   91/1000 | Train = 4.520563e-02 | Validation = 5.154572e-02 | LR = 2.50e-04
+Epoch  101/1000 | Train = 5.622989e-02 | Validation = 4.948195e-02 | LR = 2.50e-04
+Epoch  111/1000 | Train = 8.861813e-02 | Validation = 5.947587e-02 | LR = 2.50e-04
+Epoch  121/1000 | Train = 5.348393e-02 | Validation = 1.947530e-02 | LR = 1.25e-04
+Epoch  131/1000 | Train = 3.231308e-02 | Validation = 1.785070e-02 | LR = 1.25e-04
+Epoch  141/1000 | Train = 2.816527e-02 | Validation = 1.936062e-02 | LR = 6.25e-05
+Epoch  151/1000 | Train = 5.075815e-02 | Validation = 1.856811e-02 | LR = 3.13e-05
+Early stopping at epoch 158: no validation improvement for 30 epochs.
+Model weights saved      : C:\Users\mohit\Desktop\Prog_all\pyth__prog\AE646\results\test_X_test\test_X_test_CAE_latentdim_1.pth
+CAE latent dim 1: validation error = 1.113150e-01; POD 99.00%-energy baseline = 6.689669e-02; POD error at 1 modes = 6.357524e-01; best epoch = 128
+
+Training CAE candidate (latent dimension = 2)...
+Epoch    1/1000 | Train = 8.846113e-01 | Validation = 4.858917e-01 | LR = 1.00e-03
+Epoch   11/1000 | Train = 3.746930e-03 | Validation = 3.257477e-03 | LR = 1.00e-03
+Epoch   21/1000 | Train = 2.397739e-03 | Validation = 1.977749e-03 | LR = 1.00e-03
+Epoch   31/1000 | Train = 9.741655e-04 | Validation = 9.716540e-04 | LR = 1.00e-03
+Epoch   41/1000 | Train = 1.115552e-03 | Validation = 9.416468e-04 | LR = 1.00e-03
+Epoch   51/1000 | Train = 1.087321e-03 | Validation = 1.054151e-03 | LR = 1.00e-03
+Epoch   61/1000 | Train = 3.235215e-04 | Validation = 2.654268e-04 | LR = 5.00e-04
+Epoch   71/1000 | Train = 3.025921e-04 | Validation = 2.426439e-04 | LR = 5.00e-04
+Epoch   81/1000 | Train = 5.311266e-04 | Validation = 5.508369e-04 | LR = 5.00e-04
+Epoch   91/1000 | Train = 1.701504e-04 | Validation = 1.411721e-04 | LR = 2.50e-04
+Epoch  101/1000 | Train = 1.795572e-04 | Validation = 1.670591e-04 | LR = 1.25e-04
+Epoch  111/1000 | Train = 1.567068e-04 | Validation = 1.748793e-04 | LR = 1.25e-04
+Epoch  121/1000 | Train = 1.460288e-04 | Validation = 1.303739e-04 | LR = 1.25e-04
+Epoch  131/1000 | Train = 1.448723e-04 | Validation = 1.173995e-04 | LR = 1.25e-04
+Epoch  141/1000 | Train = 1.675627e-04 | Validation = 1.341821e-04 | LR = 6.25e-05
+Epoch  151/1000 | Train = 1.186700e-04 | Validation = 1.120446e-04 | LR = 6.25e-05
+Epoch  161/1000 | Train = 1.116652e-04 | Validation = 1.015228e-04 | LR = 6.25e-05
+Epoch  171/1000 | Train = 1.084354e-04 | Validation = 9.559311e-05 | LR = 3.13e-05
+Epoch  181/1000 | Train = 1.055986e-04 | Validation = 9.920006e-05 | LR = 3.13e-05
+Epoch  191/1000 | Train = 1.003163e-04 | Validation = 9.266738e-05 | LR = 3.13e-05
+Epoch  201/1000 | Train = 1.015267e-04 | Validation = 8.988574e-05 | LR = 1.56e-05
+Epoch  211/1000 | Train = 1.020239e-04 | Validation = 9.062868e-05 | LR = 1.56e-05
+Epoch  221/1000 | Train = 9.745709e-05 | Validation = 8.828180e-05 | LR = 7.81e-06
+Epoch  231/1000 | Train = 9.330333e-05 | Validation = 8.755360e-05 | LR = 7.81e-06
+Epoch  241/1000 | Train = 9.953966e-05 | Validation = 8.766162e-05 | LR = 7.81e-06
+Epoch  251/1000 | Train = 1.041358e-04 | Validation = 8.892514e-05 | LR = 7.81e-06
+Epoch  261/1000 | Train = 1.044195e-04 | Validation = 8.809398e-05 | LR = 3.91e-06
+Epoch  271/1000 | Train = 9.830235e-05 | Validation = 8.600370e-05 | LR = 3.91e-06
+Epoch  281/1000 | Train = 9.424798e-05 | Validation = 8.626678e-05 | LR = 3.91e-06
+Epoch  291/1000 | Train = 1.001267e-04 | Validation = 8.598664e-05 | LR = 3.91e-06
+Epoch  301/1000 | Train = 1.043923e-04 | Validation = 8.633104e-05 | LR = 3.91e-06
+Epoch  311/1000 | Train = 9.693615e-05 | Validation = 8.567089e-05 | LR = 3.91e-06
+Epoch  321/1000 | Train = 9.133082e-05 | Validation = 8.489400e-05 | LR = 1.95e-06
+Epoch  331/1000 | Train = 9.277030e-05 | Validation = 8.465639e-05 | LR = 1.95e-06
+Epoch  341/1000 | Train = 9.745159e-05 | Validation = 8.509319e-05 | LR = 1.95e-06
+Epoch  351/1000 | Train = 9.834165e-05 | Validation = 8.453681e-05 | LR = 1.95e-06
+Epoch  361/1000 | Train = 9.459703e-05 | Validation = 8.440542e-05 | LR = 1.00e-06
+Epoch  371/1000 | Train = 9.623391e-05 | Validation = 8.449121e-05 | LR = 1.00e-06
+Epoch  381/1000 | Train = 9.567748e-05 | Validation = 8.395458e-05 | LR = 1.00e-06
+Epoch  391/1000 | Train = 9.240655e-05 | Validation = 8.426193e-05 | LR = 1.00e-06
+Epoch  401/1000 | Train = 8.954224e-05 | Validation = 8.389398e-05 | LR = 1.00e-06
+Epoch  411/1000 | Train = 9.227111e-05 | Validation = 8.363554e-05 | LR = 1.00e-06
+Epoch  421/1000 | Train = 9.683228e-05 | Validation = 8.399066e-05 | LR = 1.00e-06
+Epoch  431/1000 | Train = 9.449974e-05 | Validation = 8.328650e-05 | LR = 1.00e-06
+Epoch  441/1000 | Train = 8.912117e-05 | Validation = 8.317990e-05 | LR = 1.00e-06
+Epoch  451/1000 | Train = 9.408965e-05 | Validation = 8.302233e-05 | LR = 1.00e-06
+Epoch  461/1000 | Train = 9.593662e-05 | Validation = 8.285778e-05 | LR = 1.00e-06
+Epoch  471/1000 | Train = 9.133053e-05 | Validation = 8.285267e-05 | LR = 1.00e-06
+Epoch  481/1000 | Train = 9.711514e-05 | Validation = 8.316431e-05 | LR = 1.00e-06
+Epoch  491/1000 | Train = 8.813059e-05 | Validation = 8.229793e-05 | LR = 1.00e-06
+Epoch  501/1000 | Train = 9.792037e-05 | Validation = 8.280960e-05 | LR = 1.00e-06
+Epoch  511/1000 | Train = 8.743646e-05 | Validation = 8.184669e-05 | LR = 1.00e-06
+Epoch  521/1000 | Train = 9.119126e-05 | Validation = 8.170158e-05 | LR = 1.00e-06
+Epoch  531/1000 | Train = 8.877220e-05 | Validation = 8.184870e-05 | LR = 1.00e-06
+Epoch  541/1000 | Train = 9.759414e-05 | Validation = 8.117936e-05 | LR = 1.00e-06
+Epoch  551/1000 | Train = 8.958960e-05 | Validation = 8.095960e-05 | LR = 1.00e-06
+Epoch  561/1000 | Train = 8.773493e-05 | Validation = 8.104345e-05 | LR = 1.00e-06
+Epoch  571/1000 | Train = 9.458359e-05 | Validation = 8.140598e-05 | LR = 1.00e-06
+Epoch  581/1000 | Train = 9.015425e-05 | Validation = 8.058952e-05 | LR = 1.00e-06
+Epoch  591/1000 | Train = 8.706956e-05 | Validation = 8.003477e-05 | LR = 1.00e-06
+Epoch  601/1000 | Train = 8.402402e-05 | Validation = 7.982552e-05 | LR = 1.00e-06
+Epoch  611/1000 | Train = 9.321602e-05 | Validation = 7.989460e-05 | LR = 1.00e-06
+Epoch  621/1000 | Train = 8.661869e-05 | Validation = 7.931785e-05 | LR = 1.00e-06
+Epoch  631/1000 | Train = 8.683369e-05 | Validation = 7.933409e-05 | LR = 1.00e-06
+Epoch  641/1000 | Train = 8.478068e-05 | Validation = 7.882110e-05 | LR = 1.00e-06
+Epoch  651/1000 | Train = 9.503073e-05 | Validation = 7.924346e-05 | LR = 1.00e-06
+Epoch  661/1000 | Train = 9.692473e-05 | Validation = 7.890120e-05 | LR = 1.00e-06
+Epoch  671/1000 | Train = 8.544993e-05 | Validation = 7.838810e-05 | LR = 1.00e-06
+Epoch  681/1000 | Train = 8.752392e-05 | Validation = 7.789167e-05 | LR = 1.00e-06
+Epoch  691/1000 | Train = 8.066147e-05 | Validation = 7.757035e-05 | LR = 1.00e-06
+Epoch  701/1000 | Train = 8.627903e-05 | Validation = 7.717732e-05 | LR = 1.00e-06
+Epoch  711/1000 | Train = 8.463191e-05 | Validation = 7.692462e-05 | LR = 1.00e-06
+Epoch  721/1000 | Train = 8.794175e-05 | Validation = 7.785870e-05 | LR = 1.00e-06
+Epoch  731/1000 | Train = 8.959278e-05 | Validation = 7.632990e-05 | LR = 1.00e-06
+Epoch  741/1000 | Train = 8.536066e-05 | Validation = 7.649871e-05 | LR = 1.00e-06
+Epoch  751/1000 | Train = 8.250867e-05 | Validation = 7.605694e-05 | LR = 1.00e-06
+Epoch  761/1000 | Train = 8.263217e-05 | Validation = 7.595593e-05 | LR = 1.00e-06
+Epoch  771/1000 | Train = 8.313732e-05 | Validation = 7.532629e-05 | LR = 1.00e-06
+Epoch  781/1000 | Train = 8.187789e-05 | Validation = 7.494499e-05 | LR = 1.00e-06
+Epoch  791/1000 | Train = 7.970858e-05 | Validation = 7.461209e-05 | LR = 1.00e-06
+Epoch  801/1000 | Train = 8.274072e-05 | Validation = 7.454797e-05 | LR = 1.00e-06
+Epoch  811/1000 | Train = 7.869388e-05 | Validation = 7.393922e-05 | LR = 1.00e-06
+Epoch  821/1000 | Train = 8.217736e-05 | Validation = 7.479619e-05 | LR = 1.00e-06
+Epoch  831/1000 | Train = 8.015266e-05 | Validation = 7.319195e-05 | LR = 1.00e-06
+Epoch  841/1000 | Train = 7.729686e-05 | Validation = 7.296035e-05 | LR = 1.00e-06
+Epoch  851/1000 | Train = 7.881027e-05 | Validation = 7.280047e-05 | LR = 1.00e-06
+Epoch  861/1000 | Train = 7.922370e-05 | Validation = 7.245670e-05 | LR = 1.00e-06
+Epoch  871/1000 | Train = 8.752113e-05 | Validation = 7.331360e-05 | LR = 1.00e-06
+Epoch  881/1000 | Train = 7.590826e-05 | Validation = 7.180250e-05 | LR = 1.00e-06
+Epoch  891/1000 | Train = 7.850147e-05 | Validation = 7.189604e-05 | LR = 1.00e-06
+Epoch  901/1000 | Train = 7.794171e-05 | Validation = 7.136866e-05 | LR = 1.00e-06
+Epoch  911/1000 | Train = 7.843095e-05 | Validation = 7.104683e-05 | LR = 1.00e-06
+Epoch  921/1000 | Train = 8.124772e-05 | Validation = 7.107983e-05 | LR = 1.00e-06
+Epoch  931/1000 | Train = 7.409049e-05 | Validation = 7.086241e-05 | LR = 1.00e-06
+Epoch  941/1000 | Train = 7.585354e-05 | Validation = 7.019789e-05 | LR = 1.00e-06
+Epoch  951/1000 | Train = 7.495562e-05 | Validation = 7.017288e-05 | LR = 1.00e-06
+Epoch  961/1000 | Train = 7.596396e-05 | Validation = 6.972014e-05 | LR = 1.00e-06
+Epoch  971/1000 | Train = 8.334275e-05 | Validation = 6.953171e-05 | LR = 1.00e-06
+Epoch  981/1000 | Train = 7.632928e-05 | Validation = 6.943530e-05 | LR = 1.00e-06
+Epoch  991/1000 | Train = 7.210532e-05 | Validation = 6.928689e-05 | LR = 1.00e-06
+Epoch 1000/1000 | Train = 7.710260e-05 | Validation = 6.932186e-05 | LR = 1.00e-06
+Model weights saved      : C:\Users\mohit\Desktop\Prog_all\pyth__prog\AE646\results\test_X_test\test_X_test_CAE_latentdim_2.pth
+CAE latent dim 2: validation error = 7.960054e-03; POD 99.00%-energy baseline = 6.689669e-02; POD error at 2 modes = 5.241473e-01; best epoch = 996
+POD 99.00%-energy validation baseline reached at CAE latent dimension 2.
+Stopping the CAE sweep at the POD energy-target baseline. Set CAE_FULL_DIMENSION_SWEEP = True to continue the dimension-matched validation comparison.
+
+Finalizing selected CAE (latent dimension = 2). Refitting on the full outer training partition, then evaluating the held-out test set once...
+Refitting full-field CAE on all 450 outer-training snapshots for 996 epochs...
+Refit epoch    1/996 | Train = 8.272504e-01 | LR = 1.00e-03
+Refit epoch   11/996 | Train = 1.340789e-02 | LR = 1.00e-03
+Refit epoch   21/996 | Train = 6.077056e-03 | LR = 1.00e-03
+Refit epoch   31/996 | Train = 5.988666e-03 | LR = 1.00e-03
+Refit epoch   41/996 | Train = 8.337384e-03 | LR = 1.00e-03
+Refit epoch   51/996 | Train = 1.051106e-03 | LR = 1.00e-03
+Refit epoch   61/996 | Train = 6.389192e-04 | LR = 5.00e-04
+Refit epoch   71/996 | Train = 5.046985e-04 | LR = 5.00e-04
+Refit epoch   81/996 | Train = 5.328587e-04 | LR = 5.00e-04
+Refit epoch   91/996 | Train = 3.309910e-04 | LR = 2.50e-04
+Refit epoch  101/996 | Train = 3.944849e-04 | LR = 2.50e-04
+Refit epoch  111/996 | Train = 2.570351e-04 | LR = 1.25e-04
+Refit epoch  121/996 | Train = 2.490279e-04 | LR = 1.25e-04
+Refit epoch  131/996 | Train = 2.287009e-04 | LR = 1.25e-04
+Refit epoch  141/996 | Train = 2.393787e-04 | LR = 1.25e-04
+Refit epoch  151/996 | Train = 2.260630e-04 | LR = 6.25e-05
+Refit epoch  161/996 | Train = 2.030388e-04 | LR = 6.25e-05
+Refit epoch  171/996 | Train = 2.002184e-04 | LR = 3.13e-05
+Refit epoch  181/996 | Train = 1.959221e-04 | LR = 3.13e-05
+Refit epoch  191/996 | Train = 1.961506e-04 | LR = 3.13e-05
+Refit epoch  201/996 | Train = 1.874467e-04 | LR = 1.56e-05
+Refit epoch  211/996 | Train = 1.881241e-04 | LR = 1.56e-05
+Refit epoch  221/996 | Train = 1.925017e-04 | LR = 7.81e-06
+Refit epoch  231/996 | Train = 1.846559e-04 | LR = 7.81e-06
+Refit epoch  241/996 | Train = 1.874834e-04 | LR = 7.81e-06
+Refit epoch  251/996 | Train = 1.892124e-04 | LR = 7.81e-06
+Refit epoch  261/996 | Train = 1.764839e-04 | LR = 7.81e-06
+Refit epoch  271/996 | Train = 1.724623e-04 | LR = 3.91e-06
+Refit epoch  281/996 | Train = 1.777379e-04 | LR = 3.91e-06
+Refit epoch  291/996 | Train = 1.744947e-04 | LR = 3.91e-06
+Refit epoch  301/996 | Train = 1.811267e-04 | LR = 3.91e-06
+Refit epoch  311/996 | Train = 1.814725e-04 | LR = 3.91e-06
+Refit epoch  321/996 | Train = 1.789750e-04 | LR = 1.95e-06
+Refit epoch  331/996 | Train = 1.757085e-04 | LR = 1.95e-06
+Refit epoch  341/996 | Train = 1.755851e-04 | LR = 1.95e-06
+Refit epoch  351/996 | Train = 1.715876e-04 | LR = 1.95e-06
+Refit epoch  361/996 | Train = 1.735260e-04 | LR = 1.00e-06
+Refit epoch  371/996 | Train = 1.674005e-04 | LR = 1.00e-06
+Refit epoch  381/996 | Train = 1.750353e-04 | LR = 1.00e-06
+Refit epoch  391/996 | Train = 1.652312e-04 | LR = 1.00e-06
+Refit epoch  401/996 | Train = 1.781509e-04 | LR = 1.00e-06
+Refit epoch  411/996 | Train = 1.694208e-04 | LR = 1.00e-06
+Refit epoch  421/996 | Train = 1.676123e-04 | LR = 1.00e-06
+Refit epoch  431/996 | Train = 1.645768e-04 | LR = 1.00e-06
+Refit epoch  441/996 | Train = 1.647003e-04 | LR = 1.00e-06
+Refit epoch  451/996 | Train = 1.708570e-04 | LR = 1.00e-06
+Refit epoch  461/996 | Train = 1.712731e-04 | LR = 1.00e-06
+Refit epoch  471/996 | Train = 1.600531e-04 | LR = 1.00e-06
+Refit epoch  481/996 | Train = 1.614096e-04 | LR = 1.00e-06
+Refit epoch  491/996 | Train = 1.660751e-04 | LR = 1.00e-06
+Refit epoch  501/996 | Train = 1.637538e-04 | LR = 1.00e-06
+Refit epoch  511/996 | Train = 1.579471e-04 | LR = 1.00e-06
+Refit epoch  521/996 | Train = 1.641331e-04 | LR = 1.00e-06
+Refit epoch  531/996 | Train = 1.550662e-04 | LR = 1.00e-06
+Refit epoch  541/996 | Train = 1.612204e-04 | LR = 1.00e-06
+Refit epoch  551/996 | Train = 1.584060e-04 | LR = 1.00e-06
+Refit epoch  561/996 | Train = 1.622806e-04 | LR = 1.00e-06
+Refit epoch  571/996 | Train = 1.558000e-04 | LR = 1.00e-06
+Refit epoch  581/996 | Train = 1.625508e-04 | LR = 1.00e-06
+Refit epoch  591/996 | Train = 1.682942e-04 | LR = 1.00e-06
+Refit epoch  601/996 | Train = 1.665556e-04 | LR = 1.00e-06
+Refit epoch  611/996 | Train = 1.496396e-04 | LR = 1.00e-06
+Refit epoch  621/996 | Train = 1.523135e-04 | LR = 1.00e-06
+Refit epoch  631/996 | Train = 1.580035e-04 | LR = 1.00e-06
+Refit epoch  641/996 | Train = 1.528247e-04 | LR = 1.00e-06
+Refit epoch  651/996 | Train = 1.528537e-04 | LR = 1.00e-06
+Refit epoch  661/996 | Train = 1.489420e-04 | LR = 1.00e-06
+Refit epoch  671/996 | Train = 1.528201e-04 | LR = 1.00e-06
+Refit epoch  681/996 | Train = 1.476787e-04 | LR = 1.00e-06
+Refit epoch  691/996 | Train = 1.441296e-04 | LR = 1.00e-06
+Refit epoch  701/996 | Train = 1.441609e-04 | LR = 1.00e-06
+Refit epoch  711/996 | Train = 1.422831e-04 | LR = 1.00e-06
+Refit epoch  721/996 | Train = 1.457545e-04 | LR = 1.00e-06
+Refit epoch  731/996 | Train = 1.462237e-04 | LR = 1.00e-06
+Refit epoch  741/996 | Train = 1.466608e-04 | LR = 1.00e-06
+Refit epoch  751/996 | Train = 1.467277e-04 | LR = 1.00e-06
+Refit epoch  761/996 | Train = 1.376926e-04 | LR = 1.00e-06
+Refit epoch  771/996 | Train = 1.367395e-04 | LR = 1.00e-06
+Refit epoch  781/996 | Train = 1.441095e-04 | LR = 1.00e-06
+Refit epoch  791/996 | Train = 1.355602e-04 | LR = 1.00e-06
+Refit epoch  801/996 | Train = 1.426023e-04 | LR = 1.00e-06
+Refit epoch  811/996 | Train = 1.331364e-04 | LR = 1.00e-06
+Refit epoch  821/996 | Train = 1.378051e-04 | LR = 1.00e-06
+Refit epoch  831/996 | Train = 1.383874e-04 | LR = 1.00e-06
+Refit epoch  841/996 | Train = 1.320921e-04 | LR = 1.00e-06
+Refit epoch  851/996 | Train = 1.380625e-04 | LR = 1.00e-06
+Refit epoch  861/996 | Train = 1.370409e-04 | LR = 1.00e-06
+Refit epoch  871/996 | Train = 1.400014e-04 | LR = 1.00e-06
+Refit epoch  881/996 | Train = 1.325506e-04 | LR = 1.00e-06
+Refit epoch  891/996 | Train = 1.279952e-04 | LR = 1.00e-06
+Refit epoch  901/996 | Train = 1.289887e-04 | LR = 1.00e-06
+Refit epoch  911/996 | Train = 1.265645e-04 | LR = 1.00e-06
+Refit epoch  921/996 | Train = 1.356242e-04 | LR = 1.00e-06
+Refit epoch  931/996 | Train = 1.330295e-04 | LR = 1.00e-06
+Refit epoch  941/996 | Train = 1.233055e-04 | LR = 1.00e-06
+Refit epoch  951/996 | Train = 1.271956e-04 | LR = 1.00e-06
+Refit epoch  961/996 | Train = 1.243431e-04 | LR = 1.00e-06
+Refit epoch  971/996 | Train = 1.321136e-04 | LR = 1.00e-06
+Refit epoch  981/996 | Train = 1.255885e-04 | LR = 1.00e-06
+Refit epoch  991/996 | Train = 1.234684e-04 | LR = 1.00e-06
+Refit epoch  996/996 | Train = 1.225931e-04 | LR = 1.00e-06
+Final refitted model saved: C:\Users\mohit\Desktop\Prog_all\pyth__prog\AE646\results\test_X_test\test_X_test_CAE_latentdim_2.pth
+CAE test reconstruction saved : results\test_X_test\test_X_test_CAE_latentdim_2.npy
+CAE test reconstruction shape : (50, 50, 50, 1)
+
+FINAL OUTER-TEST COMPARISON
+============================================================
+POD error (9 modes)       : 6.344110e-02
+CAE error (2 dims)       : 1.101146e-02
+CAE validation error                   : 7.960054e-03
+
+DIMENSION-MATCHED POD / CAE COMPARISON
+Errors are global relative Frobenius errors; POD and CAE use the same raw-field metric.
+Dimension | POD val. | CAE val. | POD test | CAE test | POD storage
+----------------------------------------------------------------------------------------------
+        1 | 6.357524e-01 | 1.113150e-01 | 6.795075e-01 | nan | 206.422x
+        2 | 5.241473e-01 | 7.960054e-03 | 5.867491e-01 | 1.101146e-02 | 133.929x
+        3 | 4.453285e-01 | nan | 4.988397e-01 | nan | 99.119x
+        4 | 3.377897e-01 | nan | 3.408005e-01 | nan | 78.671x
+        5 | 2.498283e-01 | nan | 2.448495e-01 | nan | 65.217x
+        6 | 1.978036e-01 | nan | 1.868321e-01 | nan | 55.693x
+        7 | 1.483680e-01 | nan | 1.409934e-01 | nan | 48.596x
+        8 | 9.616909e-02 | nan | 9.156461e-02 | nan | 43.103x
+        9 | 6.689669e-02 | nan | 6.344110e-02 | nan | 38.726x
+       10 | 4.663812e-02 | nan | 4.606026e-02 | nan | 35.156x
+Dimension-matched comparison saved: results\test_X_test\test_X_test_dimension_matched_comparison.csv
+Finished dataset: test_X_test
+
+All configured experiments completed.
+
+================================================================================
+EXPERIMENT COMPLETED SUCCESSFULLY
+================================================================================

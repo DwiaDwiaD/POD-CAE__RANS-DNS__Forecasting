@@ -1,0 +1,62 @@
+[
+  {
+    "config": {
+      "hidden": 128,
+      "layers": 1,
+      "lookback": 40,
+      "dropout": 0.0
+    },
+    "best_val": 0.09295565203616493,
+    "best_epoch": 41
+  },
+  {
+    "config": {
+      "hidden": 256,
+      "layers": 2,
+      "lookback": 40,
+      "dropout": 0.1
+    },
+    "best_val": 0.08014587809642156,
+    "best_epoch": 41
+  },
+  {
+    "config": {
+      "hidden": 256,
+      "layers": 2,
+      "lookback": 80,
+      "dropout": 0.1
+    },
+    "best_val": 0.07639246509817546,
+    "best_epoch": 33
+  },
+  {
+    "config": {
+      "hidden": 384,
+      "layers": 2,
+      "lookback": 40,
+      "dropout": 0.1
+    },
+    "best_val": 0.06908610807350504,
+    "best_epoch": 33
+  },
+  {
+    "config": {
+      "hidden": 256,
+      "layers": 3,
+      "lookback": 40,
+      "dropout": 0.1
+    },
+    "best_val": 0.08761210674256609,
+    "best_epoch": 34
+  },
+  {
+    "config": {
+      "hidden": 512,
+      "layers": 2,
+      "lookback": 40,
+      "dropout": 0.2
+    },
+    "best_val": 0.12578446744826802,
+    "best_epoch": 22
+  }
+]

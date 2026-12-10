@@ -1,0 +1,85 @@
+{
+  "dataset": "/kaggle/input/datasets/satanlover/lstm-test/oscillating_cylinder_benchmark_dataset_v4.mat",
+  "dataset_class": "multisines",
+  "grid_shape_yx": [
+    61,
+    105
+  ],
+  "channels": [
+    "Vx",
+    "Vy"
+  ],
+  "latent_dim": 32,
+  "model_config": {
+    "latent_dim": 32,
+    "channels": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "refine_from": 2
+  },
+  "normalization": "train-run spatial mean field removed; train-only global fluctuation std per component",
+  "train_keys": [
+    "A0p05_1",
+    "A0p05_2",
+    "A0p10_1",
+    "A0p10_2",
+    "A0p15_1",
+    "A0p15_2",
+    "A0p20_1",
+    "A0p25_2",
+    "A0p30_1",
+    "A0p30_2"
+  ],
+  "val_keys": [
+    "A0p20_2"
+  ],
+  "test_keys": [
+    "A0p25_1"
+  ],
+  "frame_stride": 2,
+  "processed_dir": "/kaggle/working/cylinder_project/cae_cylinder_fast_output/processed_stride2_test_A0p25_1_val_A0p20_2",
+  "n_optimisation_snapshots": 10000,
+  "n_validation_snapshots": 1000,
+  "batch_size": 64,
+  "max_epochs": 120,
+  "epochs_completed": 120,
+  "best_epoch": 119,
+  "best_validation_mse": 0.0014669444896280766,
+  "latent_noise": 0.05,
+  "latent_l2": 0.0001,
+  "n_parameters": 2732642,
+  "device": "cuda",
+  "reconstruction_metrics_full_resolution": {
+    "A0p25_1": {
+      "n_snapshots": 2000,
+      "relative_l2_physical": {
+        "Vx": 0.00851373298970653,
+        "Vy": 0.030106218534823034
+      },
+      "relative_l2_fluctuation": {
+        "Vx": 0.042967769466556706,
+        "Vy": 0.030579604339620675
+      },
+      "reconstruction_file": "/kaggle/working/cylinder_project/cae_cylinder_fast_output/A0p25_1_CAE_reconstruction.npy",
+      "latent_file": "/kaggle/working/cylinder_project/cae_cylinder_fast_output/A0p25_1_CAE_latent.npy"
+    },
+    "A0p20_2": {
+      "n_snapshots": 2000,
+      "relative_l2_physical": {
+        "Vx": 0.0084014953678624,
+        "Vy": 0.029402768487691102
+      },
+      "relative_l2_fluctuation": {
+        "Vx": 0.043048830140304715,
+        "Vy": 0.030026253721341618
+      },
+      "reconstruction_file": "/kaggle/working/cylinder_project/cae_cylinder_fast_output/A0p20_2_CAE_reconstruction.npy",
+      "latent_file": "/kaggle/working/cylinder_project/cae_cylinder_fast_output/A0p20_2_CAE_latent.npy"
+    }
+  },
+  "checkpoint": "/kaggle/working/cylinder_project/cae_cylinder_fast_output/cylinder_CAE_fast_latent32_best.pth",
+  "normalizer": "/kaggle/working/cylinder_project/cae_cylinder_fast_output/cae_normalizer.npz"
+}

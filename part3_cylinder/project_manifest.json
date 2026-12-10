@@ -1,0 +1,29 @@
+{
+  "project": "Oscillating Cylinder ROM Comparison",
+  "test_run": "A0p25_1",
+  "methods": [
+    "CAE + LSTM (existing)",
+    "POD-32 + LSTM",
+    "CAE + Linear ARX"
+  ],
+  "protocol": {
+    "lookback_frames": 40,
+    "dt_seconds": 0.025,
+    "autonomous_forecast_seconds": 49.0,
+    "windowed_starts": 20,
+    "windowed_horizon_seconds": 10.0,
+    "pod_modes": 32
+  },
+  "main_execution": [
+    "reuse existing CAE checkpoint/normalizer",
+    "reuse existing CAE latent sequences",
+    "reuse existing CAE-LSTM checkpoint and results",
+    "run CAE latent linear baseline",
+    "fit train-only POD-32 basis and run POD-LSTM"
+  ],
+  "plotter_execution": [
+    "compute CAE-LSTM teacher-forced one-step field metric from saved checkpoint",
+    "write comparison_metrics.csv/json/md",
+    "write windowed, autonomous, summary-bar, and wake-snapshot figures"
+  ]
+}

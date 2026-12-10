@@ -1,0 +1,38 @@
+{
+  "test_key": "A0p25_1",
+  "dt_s": 0.025,
+  "lookback_frames": 40,
+  "selection_criterion": "Maximum per-frame combined vector-field L2 difference divided by the CFD fluctuation-field L2 norm.",
+  "comparisons": [
+    {
+      "comparison": "CAE-LSTM vs POD-LSTM",
+      "comparator": "POD-32 + LSTM",
+      "forecast_step_1based": 1580,
+      "forecast_elapsed_from_first_prediction_s": 39.475,
+      "dataset_frame_0based": 1619,
+      "dataset_time_s": 40.475,
+      "combined_relative_disagreement_percent": 81.11506237238878,
+      "Vx_relative_disagreement_percent": 81.86436277175211,
+      "Vy_relative_disagreement_percent": 80.64412012097787,
+      "raw_vector_field_difference_RMS": 0.3780189538217206,
+      "selection_criterion": "Maximum per-frame combined vector-field L2 difference divided by the CFD fluctuation-field L2 norm.",
+      "history_csv": "disagreement_history_cae_lstm_vs_pod_lstm.csv",
+      "figure": "maximum_disagreement_cae_lstm_vs_pod_lstm.png"
+    },
+    {
+      "comparison": "CAE-LSTM vs CAE-Linear",
+      "comparator": "CAE + Linear",
+      "forecast_step_1based": 97,
+      "forecast_elapsed_from_first_prediction_s": 2.4000000000000004,
+      "dataset_frame_0based": 136,
+      "dataset_time_s": 3.4000000000000004,
+      "combined_relative_disagreement_percent": 99.23676189065733,
+      "Vx_relative_disagreement_percent": 91.79784657580282,
+      "Vy_relative_disagreement_percent": 104.72194274021058,
+      "raw_vector_field_difference_RMS": 0.308378970722457,
+      "selection_criterion": "Maximum per-frame combined vector-field L2 difference divided by the CFD fluctuation-field L2 norm.",
+      "history_csv": "disagreement_history_cae_lstm_vs_cae_linear.csv",
+      "figure": "maximum_disagreement_cae_lstm_vs_cae_linear.png"
+    }
+  ]
+}

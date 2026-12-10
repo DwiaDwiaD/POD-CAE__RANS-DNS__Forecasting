@@ -1,0 +1,189 @@
+{
+  "model": "forced residual autoregressive LSTM, closed-loop curriculum training, EMA, seed ensemble",
+  "uses_forcing": true,
+  "latent_dim": 32,
+  "config": {
+    "hidden": 384,
+    "layers": 2,
+    "lookback": 40,
+    "dropout": 0.1
+  },
+  "ensemble_size": 1,
+  "refit_on_train_plus_val": true,
+  "best_epochs": [
+    35
+  ],
+  "horizon_curriculum": [
+    8,
+    16,
+    32,
+    64,
+    128,
+    256
+  ],
+  "train_keys": [
+    "A0p05_1",
+    "A0p05_2",
+    "A0p10_1",
+    "A0p10_2",
+    "A0p15_1",
+    "A0p15_2",
+    "A0p20_1",
+    "A0p25_2",
+    "A0p30_1",
+    "A0p30_2"
+  ],
+  "val_keys": [
+    "A0p20_2"
+  ],
+  "test_key": "A0p25_1",
+  "sweep": [
+    {
+      "config": {
+        "hidden": 128,
+        "layers": 1,
+        "lookback": 40,
+        "dropout": 0.0
+      },
+      "best_val": 0.09295565203616493,
+      "best_epoch": 41
+    },
+    {
+      "config": {
+        "hidden": 256,
+        "layers": 2,
+        "lookback": 40,
+        "dropout": 0.1
+      },
+      "best_val": 0.08014587809642156,
+      "best_epoch": 41
+    },
+    {
+      "config": {
+        "hidden": 256,
+        "layers": 2,
+        "lookback": 80,
+        "dropout": 0.1
+      },
+      "best_val": 0.07639246509817546,
+      "best_epoch": 33
+    },
+    {
+      "config": {
+        "hidden": 384,
+        "layers": 2,
+        "lookback": 40,
+        "dropout": 0.1
+      },
+      "best_val": 0.06908610807350504,
+      "best_epoch": 33
+    },
+    {
+      "config": {
+        "hidden": 256,
+        "layers": 3,
+        "lookback": 40,
+        "dropout": 0.1
+      },
+      "best_val": 0.08761210674256609,
+      "best_epoch": 34
+    },
+    {
+      "config": {
+        "hidden": 512,
+        "layers": 2,
+        "lookback": 40,
+        "dropout": 0.2
+      },
+      "best_val": 0.12578446744826802,
+      "best_epoch": 22
+    }
+  ],
+  "n_parameters_per_member": 2542112,
+  "device": "cuda",
+  "test_results": {
+    "lookback_frames": 40,
+    "autonomous_rollout_frames": 1960,
+    "autonomous_rollout_seconds": 49.0,
+    "teacher_forced_one_step_latent": {
+      "relative_l2": 0.04692572616493051,
+      "rmse": 0.07362983897083926
+    },
+    "autonomous_latent_ensemble_mean": {
+      "relative_l2": 0.2078883929898051,
+      "rmse": 0.32619183869306395
+    },
+    "autonomous_latent_per_member": [
+      {
+        "relative_l2": 0.2078883929898051,
+        "rmse": 0.32619183869306395
+      }
+    ],
+    "windowed": {
+      "n_starts": 20,
+      "horizon_frames": 400,
+      "horizon_seconds": 10.0,
+      "start_stride_frames": 80,
+      "fluctuation_relative_l2_by_lead": {
+        "1_steps": [
+          0.035491615920494934,
+          0.030867920844072135
+        ],
+        "10_steps": [
+          0.04751575531243175,
+          0.04391010772702905
+        ],
+        "40_steps": [
+          0.11109353168086479,
+          0.09431922637777455
+        ],
+        "100_steps": [
+          0.23538364042292756,
+          0.21213591566259885
+        ],
+        "200_steps": [
+          0.26157170485943154,
+          0.27079850924087745
+        ],
+        "400_steps": [
+          0.2490144361407513,
+          0.19827798787565754
+        ]
+      },
+      "seconds_until_Vx_fluct_rel_l2_exceeds_0.5": 10.0,
+      "seconds_until_Vy_fluct_rel_l2_exceeds_0.5": 10.0,
+      "fluctuation_relative_l2_over_all_leads": {
+        "Vx": 0.22701644800640913,
+        "Vy": 0.21754957862451596
+      }
+    },
+    "cae_reconstruction_floor": {
+      "physical_relative_l2": {
+        "Vx": 0.008289685813231145,
+        "Vy": 0.02952208564534444
+      },
+      "fluctuation_relative_l2": {
+        "Vx": 0.04199116441799196,
+        "Vy": 0.029989185112252847
+      },
+      "rmse": {
+        "Vx": 0.013289388235786466,
+        "Vy": 0.014512353526765895
+      }
+    },
+    "autonomous_fields_ensemble_mean": {
+      "physical_relative_l2": {
+        "Vx": 0.03786551057000571,
+        "Vy": 0.1708916603236799
+      },
+      "fluctuation_relative_l2": {
+        "Vx": 0.19180665177665726,
+        "Vy": 0.17359551412300897
+      },
+      "rmse": {
+        "Vx": 0.060703081159953085,
+        "Vy": 0.08400626633180747
+      }
+    }
+  }
+}

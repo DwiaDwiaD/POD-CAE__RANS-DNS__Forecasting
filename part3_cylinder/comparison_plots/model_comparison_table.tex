@@ -1,0 +1,17 @@
+% Requires \usepackage{booktabs}
+\begin{table}[htbp]
+\centering
+\caption{Fluctuation-relative $L_2$ prediction errors for the three reduced-order models on the held-out run A0p25\_1. Errors are reported in percent.}
+\label{tab:cylinder_rom_model_comparison}
+\small
+\begin{tabular}{l|rr|rr|rr}
+\toprule
+Model & \multicolumn{2}{c|}{One-step} & \multicolumn{2}{c|}{49-s autonomous} & \multicolumn{2}{c}{20 $\times$ 10-s windows} \\ 
+ & $V_x$ [\%] & $V_y$ [\%] & $V_x$ [\%] & $V_y$ [\%] & $V_x$ [\%] & $V_y$ [\%] \\ 
+\midrule
+CAE--LSTM & 4.92 & 3.61 & 19.18 & 17.36 & 22.70 & 21.75 \\ 
+POD--32--LSTM & 12.96 & 8.65 & 45.95 & 44.78 & 37.72 & 36.26 \\ 
+CAE--Linear & 4.59 & 3.22 & 59.01 & 49.33 & 61.48 & 53.33 \\ 
+\bottomrule
+\end{tabular}
+\end{table}
