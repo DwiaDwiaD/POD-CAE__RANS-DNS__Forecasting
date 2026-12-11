@@ -6,13 +6,13 @@ duct_cae_5conv_rans_baseline_all_mappable.py
 duct_cae_5conv_residual_um_all_mappable.py
 duct_cae_5conv_residual_um_multiscale_all_mappable.py
 
-What changed
+What these do
 ------------
 All three scripts use the same 17 RANS input channels:
   Ux, Uy, Uz, k, epsilon, phit, f, Cy, Cz, wallDistance,
   dUx_dy, dUx_dz, dUy_dy, dUy_dz, dUz_dy, dUz_dz, Re_b
 
-All three still predict the same nine DNS fields:
+All three predict the same nine DNS fields:
   um, vm, wm, uu, uv, uw, vv, vw, ww
 
 Direct/derived RANS comparisons are made only where a valid mapping exists:

@@ -1,20 +1,6 @@
 # EigenFlow Unified Plotting Tool
 
-## Why this replaces the 8 old plotting scripts
-
-The old plotting folder had separate programs for:
-
-- original snapshot generation
-- original video generation
-- POD snapshot generation
-- POD video/comparison generation
-- CAE snapshot generation
-- CAE video/comparison generation
-- CAE/POD/Original comparison
-
-Those programs were tied to the old `test_X` directory layout and manually hard-coded latent dimension/mode values.
-
-This version uses **one plotting program** and takes the current experiment output as input.
+This is an **all in one plotting program** and takes the current experiment output as input.
 
 The current `Main_Codes` convention is:
 
@@ -284,27 +270,6 @@ simulation_001_plots/
 
 If `--video` is used, an MP4 is also generated beside each frame directory.
 
-## Why the old individual snapshot generators are no longer needed
-
-The current `main.py` saves:
-
-- the POD reconstruction as one 4-D `.npy`
-- the CAE test reconstruction as one 4-D `.npy`
-
-The unified plotter reads those arrays directly.
-
-There is therefore no need to create:
-
-```text
-snapshots_x/
-snapshots_POD_reconstructed/
-snapshots_CAE/
-```
-
-just to pass data from one plotting script to another.
-
-This is safer because the global snapshot indices remain controlled by the source data and the CAE test split.
-
 ## Dependencies
 
 ```text
@@ -335,49 +300,3 @@ The plotter assumes the current `main.py` output naming:
 This matches the current main driver.
 
 The current CAE runner also returns/saves the test reconstruction in `(N_test,H,W,C)` order, while the POD reconstruction is saved in `(N,H,W,C)` order. The unified plotter handles that difference explicitly.
-
-## Suggested team workflow
-
-1. Mohit runs `run_all.py`.
-2. `Main_Codes/results/simulation_001/` receives the POD/CAE outputs.
-3. Ayush/Tanmay run the single plotter against:
-   - original input `.npy`
-   - results directory
-   - chosen fields
-4. Plotter automatically finds the latest POD/CAE result.
-5. The same code produces:
-   - original contours
-   - POD reconstruction/error
-   - CAE reconstruction/error
-   - CAE vs POD vs Original comparison
-   - optional videos
-6. The generated figures/videos can then be selected for the report/presentation.
-
-## Recommended first run
-
-Do this before generating all videos:
-
-```bash
-python cfd_plotter.py \
-  --input ../Main_Codes/dataset/separated_simulations_full_domain/training/simulation_001.npy \
-  --results ../Main_Codes/results/simulation_001 \
-  --output test_plots \
-  --channel-names u v \
-  --fields u v Vmag vorticity \
-  --max-frames 5
-```
-
-If those five-frame figures look correct, remove `--max-frames 5` and add `--video`.
-
-## What this does NOT assume
-
-This plotting tool does not assume:
-
-- a fixed latent dimension of 2
-- a fixed POD mode count of 9
-- a fixed number of 500 snapshots
-- the old `test_X` folder
-- manually generated intermediate snapshot files
-- that every CFD mesh is a regular square physical domain
-
-Those values were hard-coded in the older plotting scripts and are now supplied/discovered from the current experiment outputs.
